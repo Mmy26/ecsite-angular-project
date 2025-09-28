@@ -228,4 +228,19 @@ export class HomeComponent {
       );
     }
   }
+
+  public sortProducts(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target) {
+      const sortOption = target.value;
+      switch (sortOption) {
+        case 'priceAsc':
+          this.filteredProducts.sort((a, b) => a.price - b.price);
+          break;
+        default:
+          this.filteredProducts.sort((a, b) => a.productId - b.productId);
+          break;
+      }
+    }
+  }
 }
