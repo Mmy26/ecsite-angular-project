@@ -58,15 +58,15 @@
                 <div
                   class="rounded"
                   style="
-                    background-image: url();
+                    background-image: url('{{ item.imageUrl }}');
                     width: 60px;
                     height: 60px;
                     background-size: cover;
                   "
                 ></div>
               </td>
-              <td class="align-middle text-left">French Door Fridge</td>
-              <td class="align-middle text-right">$2200</td>
+              <td class="align-middle text-left">{{ item.productName }}</td>
+              <td class="align-middle text-right">${{ item.price }}</td>
               <td class="align-middle text-center">
                 <a
                   href="#"
