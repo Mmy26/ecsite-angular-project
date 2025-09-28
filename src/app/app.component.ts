@@ -68,4 +68,8 @@ export class AppComponent {
   public getTotalQuantity(): number {
     return this.cartItems.length;
   }
+
+  public getTotalPrice(): number {
+    return this.cartItems.reduce((total, item) => total + item.price, 0);
+  }
 }
