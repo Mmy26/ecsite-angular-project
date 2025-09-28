@@ -189,8 +189,13 @@ export class HomeComponent {
     },
   ];
 
+  public filteredProducts: Product[] = [];
+
+  public selectedCategory: string = '';
+
   constructor() {
     this.productList = this.markNewProducts(this.productList);
+    this.filteredProducts = this.productList;
   }
 
   public trackByIndex(index: number, item: any): number {
@@ -209,5 +214,17 @@ export class HomeComponent {
         isNew: releaseDate > threeMonthAgo,
       };
     });
+  }
+
+  public filteredCategory(category: string): void {
+    if (this.selectedCategory === category) {
+      this.selectedCategory = '';
+      this.filteredProducts = this.productList;
+    } else {
+      this.selectedCategory = category;
+      this.filteredProducts = this.productList.filter(
+        (product) => product.category === category
+      );
+    }
   }
 }
