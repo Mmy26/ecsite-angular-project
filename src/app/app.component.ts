@@ -60,4 +60,8 @@ export class AppComponent {
   public trackByIndex(index: number, item: Product): number {
     return index; // アイテムのインデックスを返します。
   }
+
+  public removeProduct(index: number): void {
+    this.cartItems.splice(index, 1);
+  }
 }
